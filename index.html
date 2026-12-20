@@ -942,10 +942,66 @@ section{position:relative;z-index:1;}
   transform: scale(1.08);
   pointer-events: none;
 }
-.gallery-card-media img.poster-contain {
+.gallery-card-media img.poster-contain,
+.gallery-card-media video.poster-contain {
   position: relative;
   z-index: 1;
   object-fit: contain;
+}
+.preview-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.preview-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 3;
+  background: rgba(8, 8, 15, 0.72);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.5rem;
+  border-radius: 100px;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+}
+.preview-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 6px #34d399;
+}
+.preview-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 8, 15, 0.1);
+  transition: background 0.25s ease;
+}
+.gallery-card:hover .preview-overlay {
+  background: rgba(8, 8, 15, 0.32);
+}
+.preview-overlay .film-play-circle {
+  width: 40px;
+  height: 40px;
+  opacity: 0.78;
+}
+.gallery-card:hover .preview-overlay .film-play-circle {
+  opacity: 1;
+  transform: scale(1.1);
 }
 
 /* LIGHTBOX MODAL */
@@ -1663,14 +1719,15 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 5r
   <!-- Compact Unified Gallery Grid -->
   <div class="unified-gallery-grid">
 
-    <!-- 1. MOVIE: A NOTE (Featured Front) -->
+    <!-- 1. MOVIE: A NOTE (Featured Front + 6s Preview) -->
     <div class="gallery-card reveal" data-category="movie">
       <div class="gallery-card-media">
         <a href="https://drive.google.com/file/d/1Cyy3qpsrFaQrU3QNIRKS94ZTIxPJ3MD3/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Watch A Note short film" style="display:block;width:100%;height:100%;position:relative;">
-          <img src="media/a_note_cover.jpg" alt="A Note Short Film" loading="lazy">
-          <div class="film-play-overlay">
+          <video class="preview-video" src="media/preview_a_note.mp4" poster="media/a_note_cover.jpg" autoplay loop muted playsinline preload="metadata"></video>
+          <span class="preview-badge"><span class="preview-dot"></span>6s Preview</span>
+          <div class="preview-overlay">
             <span class="film-play-circle">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
             </span>
           </div>
         </a>
@@ -1693,15 +1750,15 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 5r
       </div>
     </div>
 
-    <!-- 2. MOVIE: VASU (Featured Front) -->
+    <!-- 2. MOVIE: VASU (Featured Front + 6s Preview) -->
     <div class="gallery-card reveal reveal-delay-1" data-category="movie">
       <div class="gallery-card-media">
         <a href="https://drive.google.com/file/d/1leovjgJhedrttTAYPZnnx_-UbJ4ElTpT/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Watch VASU short film" style="display:block;width:100%;height:100%;position:relative;">
-          <div class="poster-backdrop" style="background-image:url('media/vasu_poster.jpg');"></div>
-          <img src="media/vasu_poster.jpg" alt="वासु (VASU) Short Film Poster" class="poster-contain" loading="lazy">
-          <div class="film-play-overlay" style="z-index:2;">
+          <video class="preview-video" src="media/preview_vasu.mp4" poster="media/vasu_poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
+          <span class="preview-badge"><span class="preview-dot"></span>6s Preview</span>
+          <div class="preview-overlay">
             <span class="film-play-circle">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
             </span>
           </div>
         </a>
@@ -1758,15 +1815,16 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 5r
       </div>
     </div>
 
-    <!-- 5. MOVIE: FOOD DRIVE (Google Drive) -->
+    <!-- 5. MOVIE: FOOD DRIVE (Google Drive + 6s Preview) -->
     <div class="gallery-card reveal reveal-delay-1" data-category="movie">
       <div class="gallery-card-media">
         <a href="https://drive.google.com/file/d/1hpGA5GDuK9yNS1g6nrltI9xgRhf6-Pcl/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Watch Food Drive reel" style="display:block;width:100%;height:100%;position:relative;">
           <div class="poster-backdrop" style="background-image:url('media/food_drive_cover.jpg');"></div>
-          <img src="media/food_drive_cover.jpg" alt="KAEWS Food Drive Reel" class="poster-contain" loading="lazy">
-          <div class="film-play-overlay" style="z-index:2;">
+          <video class="preview-video poster-contain" src="media/preview_food_drive.mp4" poster="media/food_drive_cover.jpg" autoplay loop muted playsinline preload="metadata"></video>
+          <span class="preview-badge"><span class="preview-dot"></span>6s Preview</span>
+          <div class="preview-overlay">
             <span class="film-play-circle">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
             </span>
           </div>
         </a>
@@ -1788,15 +1846,16 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 5r
       </div>
     </div>
 
-    <!-- 6. MOVIE: SLUM VISIT DRIVE (Google Drive) -->
+    <!-- 6. MOVIE: SLUM VISIT DRIVE (Google Drive + 6s Preview) -->
     <div class="gallery-card reveal reveal-delay-2" data-category="movie">
       <div class="gallery-card-media">
         <a href="https://drive.google.com/file/d/1Zk-pR5cFo0Ds3RYjxhVui8d0fB2Jfhc2/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Watch NSS Slum Visit reel" style="display:block;width:100%;height:100%;position:relative;">
           <div class="poster-backdrop" style="background-image:url('media/slum_visit_cover.jpg');"></div>
-          <img src="media/slum_visit_cover.jpg" alt="NSS Slum Visit Drive Reel" class="poster-contain" loading="lazy">
-          <div class="film-play-overlay" style="z-index:2;">
+          <video class="preview-video poster-contain" src="media/preview_slum_visit.mp4" poster="media/slum_visit_cover.jpg" autoplay loop muted playsinline preload="metadata"></video>
+          <span class="preview-badge"><span class="preview-dot"></span>6s Preview</span>
+          <div class="preview-overlay">
             <span class="film-play-circle">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
             </span>
           </div>
         </a>
@@ -1818,15 +1877,16 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 5r
       </div>
     </div>
 
-    <!-- 7. MOVIE: ECO BRICKS (Google Drive) -->
+    <!-- 7. MOVIE: ECO BRICKS (Google Drive + 6s Preview) -->
     <div class="gallery-card reveal" data-category="movie">
       <div class="gallery-card-media">
         <a href="https://drive.google.com/file/d/1sxZx03xtGmTalMEUBKhZlTanCU51gMTQ/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Watch Eco Bricks reel" style="display:block;width:100%;height:100%;position:relative;">
           <div class="poster-backdrop" style="background-image:url('media/eco_bricks_cover.jpg');"></div>
-          <img src="media/eco_bricks_cover.jpg" alt="KAEWS Eco Bricks Reel" class="poster-contain" loading="lazy">
-          <div class="film-play-overlay" style="z-index:2;">
+          <video class="preview-video poster-contain" src="media/preview_eco_bricks.mp4" poster="media/eco_bricks_cover.jpg" autoplay loop muted playsinline preload="metadata"></video>
+          <span class="preview-badge"><span class="preview-dot"></span>6s Preview</span>
+          <div class="preview-overlay">
             <span class="film-play-circle">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
             </span>
           </div>
         </a>
@@ -2537,6 +2597,19 @@ function closeLightbox() {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeLightbox();
 });
+
+// Auto-play 6s silent video previews only when visible
+const previewObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    const vid = entry.target;
+    if (entry.isIntersecting) {
+      vid.play().catch(() => {});
+    } else {
+      vid.pause();
+    }
+  });
+}, { threshold: 0.25 });
+document.querySelectorAll('.preview-video').forEach(v => previewObserver.observe(v));
 
 </script>
 
