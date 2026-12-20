@@ -785,7 +785,7 @@ section{position:relative;z-index:1;}
   .unified-gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 768px) {
-  .unified-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+  .unified-gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem; }
 }
 .gallery-card {
   background: var(--surface);
@@ -1364,19 +1364,20 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 5r
   .project-num{font-size:2.4rem;}
   .exp-list li{font-size:0.79rem;line-height:1.45;margin-bottom:0.35rem;}
 
-  /* Memories compact 2-column grid */
-  .gallery-card{border-radius:10px;}
-  .gallery-card-body{padding:0.55rem 0.6rem 0.65rem;}
-  .gallery-card-badges{margin-bottom:0.22rem;gap:0.2rem;}
-  .film-badge{font-size:0.54rem;padding:0.1rem 0.34rem;}
-  .gallery-card-footer{flex-direction:column;align-items:flex-start;gap:0.35rem;}
-  .gallery-card-title{font-size:0.78rem;line-height:1.2;margin-bottom:0.08rem;}
-  .gallery-card-sub{font-size:0.64rem;}
-  .watch-film-btn{padding:0.22rem 0.55rem;font-size:0.62rem;}
-  .preview-overlay .film-play-circle{width:30px;height:30px;}
-  .preview-overlay .film-play-circle svg{width:11px;height:11px;}
-  .gallery-more-wrap{margin-top:1.15rem;}
-  .gallery-more-btn{padding:0.5rem 1.2rem;font-size:0.78rem;}
+  /* Memories compact 3-column grid (3 videos + 3 photos initially) */
+  .gallery-card{border-radius:9px;}
+  .gallery-card-body{padding:0.42rem 0.42rem 0.48rem;}
+  .gallery-card-badges{margin-bottom:0.18rem;gap:0.15rem;}
+  .film-badge{font-size:0.46rem;padding:0.08rem 0.26rem;letter-spacing:0;}
+  .gallery-card-footer{flex-direction:column;align-items:flex-start;gap:0.25rem;}
+  .gallery-card-title{font-size:0.66rem;line-height:1.18;margin-bottom:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .gallery-card-sub{display:none;}
+  .watch-film-btn{padding:0.16rem 0.42rem;font-size:0.54rem;}
+  .preview-overlay .film-play-circle{width:24px;height:24px;}
+  .preview-overlay .film-play-circle svg{width:9px;height:9px;}
+  .photo-zoom-hint{width:20px;height:20px;font-size:0.62rem;top:5px;right:5px;}
+  .gallery-more-wrap{margin-top:0.95rem;}
+  .gallery-more-btn{padding:0.46rem 1.15rem;font-size:0.74rem;}
 
   /* Certifications compact 2-column swipeable / grid */
   .cert-grid{grid-template-columns:repeat(2,1fr)!important;gap:0.65rem;margin-top:1.1rem;}
@@ -3233,6 +3234,11 @@ function handleSubmit(e){
 let currentGalleryFilter = 'all';
 let galleryExpanded = false;
 
+const mobileGalleryMQ = window.matchMedia('(max-width: 768px)');
+function getInitialAllCap() {
+  return mobileGalleryMQ.matches ? 3 : 4;
+}
+
 function renderGalleryState() {
   const cards = Array.from(document.querySelectorAll('#gallery-grid .gallery-card'));
   const moreWrap = document.getElementById('gallery-more-wrap');
@@ -3243,12 +3249,13 @@ function renderGalleryState() {
   let hiddenCount = 0;
 
   if (currentGalleryFilter === 'all') {
-    // Keep exact equal 4 videos + 4 photos when collapsed
+    // Balanced equal rows when collapsed: 3 videos + 3 photos on mobile, 4 videos + 4 photos on desktop
+    const perTypeCap = getInitialAllCap();
     let shownMovies = 0;
     let shownPhotos = 0;
     cards.forEach(card => {
       const cat = card.dataset.category;
-      const withinCap = galleryExpanded || (cat === 'movie' && shownMovies < 4) || (cat === 'photo' && shownPhotos < 4);
+      const withinCap = galleryExpanded || (cat === 'movie' && shownMovies < perTypeCap) || (cat === 'photo' && shownPhotos < perTypeCap);
       if (withinCap) {
         if (cat === 'movie') shownMovies++;
         else shownPhotos++;
@@ -3315,8 +3322,19 @@ function toggleGalleryMore() {
   if (typeof updateScrollTracker === 'function') requestAnimationFrame(updateScrollTracker);
 }
 
-// Initialize balanced 4 videos + 4 photos view on load
+// Initialize balanced gallery view (3+3 on mobile, 4+4 on desktop) and update on viewport switch
 renderGalleryState();
+const onGalleryViewportChange = () => {
+  renderGalleryState();
+  document.querySelectorAll('#gallery-grid .gallery-card:not(.is-hidden)').forEach(c => c.classList.add('visible'));
+  if (typeof restartPreviewQueue === 'function') restartPreviewQueue();
+  if (typeof updateScrollTracker === 'function') requestAnimationFrame(updateScrollTracker);
+};
+if (mobileGalleryMQ.addEventListener) {
+  mobileGalleryMQ.addEventListener('change', onGalleryViewportChange);
+} else if (mobileGalleryMQ.addListener) {
+  mobileGalleryMQ.addListener(onGalleryViewportChange);
+}
 
 function openLightbox(src, caption) {
   const modal = document.getElementById('lightbox-modal');
