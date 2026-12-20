@@ -1299,13 +1299,44 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 5r
   .info-card .ic-val{font-size:0.78rem;}
   .profile-card{padding:1.25rem;}
 
-  /* Skills compact 2-column grid */
-  .skills-grid{grid-template-columns:repeat(2,1fr)!important;gap:0.65rem;margin-top:1.1rem;}
-  .skill-card{padding:0.9rem 0.8rem;border-radius:12px;}
-  .skill-icon{width:34px;height:34px;font-size:1rem;margin-bottom:0.55rem;}
-  .skill-card h3{font-size:0.84rem;margin-bottom:0.45rem;}
-  .skill-tags{gap:0.28rem;}
-  .skill-tag{font-size:0.64rem;padding:0.16rem 0.42rem;}
+  /* Skills & Tech Matrix as compact horizontal swipe rows (cuts vertical scroll massively!) */
+  .skills-grid,.matrix-grid{
+    display:flex!important;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    gap:0.65rem;
+    padding-bottom:0.55rem;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;
+  }
+  .skills-grid{margin-top:1rem;}
+  .skills-grid .skill-card{
+    flex:0 0 70%;
+    min-width:215px;
+    scroll-snap-align:start;
+    padding:0.95rem 0.85rem;
+    border-radius:12px;
+  }
+  .skill-icon{width:32px;height:32px;font-size:0.95rem;margin-bottom:0.5rem;}
+  .skill-card h3{font-size:0.86rem;margin-bottom:0.5rem;}
+  .skill-tags{gap:0.3rem;}
+  .skill-tags .tag,.skill-tag{font-size:0.66rem;padding:0.16rem 0.45rem;}
+  .tech-matrix-wrap{margin-top:1rem;padding:0.85rem 0.8rem 0.65rem;border-radius:12px;}
+  .matrix-header{margin-bottom:0.6rem;padding-bottom:0.45rem;gap:0.2rem;}
+  .matrix-title{font-size:0.74rem;}
+  .matrix-subtitle{font-size:0.64rem;}
+  .matrix-grid .matrix-col{
+    flex:0 0 72%;
+    min-width:220px;
+    scroll-snap-align:start;
+    padding:0.7rem 0.75rem;
+  }
+  .m-col-header{gap:6px;padding-bottom:0.38rem;margin-bottom:0.4rem;}
+  .m-icon{width:22px;height:22px;font-size:0.82rem;}
+  .m-col-title{font-size:0.76rem;}
+  .m-col-tags{gap:0.26rem;}
+  .m-pill{font-size:0.64rem;padding:0.14rem 0.42rem;}
 
   /* Projects & Experience as horizontal swipe rows (cuts vertical scroll massively!) */
   .projects-grid,.exp-grid{
