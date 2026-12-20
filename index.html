@@ -774,8 +774,17 @@ section{position:relative;z-index:1;}
 }
 .unified-gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.25rem;
+}
+@media (max-width: 1150px) {
+  .unified-gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+  .unified-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .unified-gallery-grid { grid-template-columns: 1fr; }
 }
 .gallery-card {
   background: var(--surface);
@@ -1891,67 +1900,6 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 5r
       </div>
     </div>
 
-    <!-- 8. PHOTO: COMMUNITY DRIVE (Updated Plantation Drive) -->
-    <div class="gallery-card reveal reveal-delay-1" data-category="photo" onclick="openLightbox('media/nss_plantation.jpg', 'Community Drive - NSS Tree Plantation')">
-      <div class="gallery-card-media">
-        <div class="poster-backdrop" style="background-image:url('media/nss_plantation.jpg');"></div>
-        <img src="media/nss_plantation.jpg" alt="NSS Plantation Community Drive" class="poster-contain" loading="lazy">
-        <div class="photo-zoom-hint" title="Click to enlarge" style="z-index:2;">🔍</div>
-      </div>
-      <div class="gallery-card-body">
-        <div class="gallery-card-badges">
-          <span class="film-badge fb-green">📸 NSS Drive</span>
-        </div>
-        <h3 class="gallery-card-title">Community Drive</h3>
-        <div class="gallery-card-sub">NSS Plantation Initiative</div>
-      </div>
-    </div>
-
-    <!-- PHOTO: NSS ORIENTATION -->
-    <div class="gallery-card reveal" data-category="photo" onclick="openLightbox('media/nss_orientation.jpg', 'NSS SCE Recruitment 2K25 Orientation')">
-      <div class="gallery-card-media">
-        <img src="media/nss_orientation.jpg" alt="NSS Orientation" loading="lazy">
-        <div class="photo-zoom-hint" title="Click to enlarge">🔍</div>
-      </div>
-      <div class="gallery-card-body">
-        <div class="gallery-card-badges">
-          <span class="film-badge fb-purple">📸 NSS</span>
-        </div>
-        <h3 class="gallery-card-title">NSS Orientation</h3>
-        <div class="gallery-card-sub">Recruitment 2K25 Auditorium</div>
-      </div>
-    </div>
-
-    <!-- 9. PHOTO: E-SUMMIT 2025 -->
-    <div class="gallery-card reveal reveal-delay-2" data-category="photo" onclick="openLightbox('media/esummit_2025.jpg', 'E-Summit 2025 - KIIT E-Cell')">
-      <div class="gallery-card-media">
-        <img src="media/esummit_2025.jpg" alt="E-Summit 2025 KIIT E-Cell" loading="lazy">
-        <div class="photo-zoom-hint" title="Click to enlarge">🔍</div>
-      </div>
-      <div class="gallery-card-body">
-        <div class="gallery-card-badges">
-          <span class="film-badge fb-purple">📸 E-Cell</span>
-        </div>
-        <h3 class="gallery-card-title">E-Summit 2025</h3>
-        <div class="gallery-card-sub">Emerald Empire Stage</div>
-      </div>
-    </div>
-
-    <!-- 12. PHOTO: NIDAAN -->
-    <div class="gallery-card reveal reveal-delay-2" data-category="photo" onclick="openLightbox('media/nidaan_stage.jpg', 'NIDAAN - Stage Production &amp; Team')">
-      <div class="gallery-card-media">
-        <img src="media/nidaan_stage.jpg" alt="NIDAAN Stage Production" loading="lazy">
-        <div class="photo-zoom-hint" title="Click to enlarge">🔍</div>
-      </div>
-      <div class="gallery-card-body">
-        <div class="gallery-card-badges">
-          <span class="film-badge fb-purple">📸 Stage</span>
-        </div>
-        <h3 class="gallery-card-title">NIDAAN</h3>
-        <div class="gallery-card-sub">Production &amp; Cast On Stage</div>
-      </div>
-    </div>
-
     <!-- 7. MOVIE: ECO BRICKS (Google Drive + 6s Preview) -->
     <div class="gallery-card reveal" data-category="movie">
       <div class="gallery-card-media">
@@ -1979,66 +1927,6 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 5r
             Watch
           </a>
         </div>
-      </div>
-    </div>
-
-    <!-- 7. PHOTO: NSS CORE PORTRAIT -->
-    <div class="gallery-card reveal" data-category="photo" onclick="openLightbox('media/nss_core_portrait.jpg', 'NSS SCE Volunteers Team Portrait')">
-      <div class="gallery-card-media">
-        <img src="media/nss_core_portrait.jpg" alt="NSS Core Team Portrait" loading="lazy">
-        <div class="photo-zoom-hint" title="Click to enlarge">🔍</div>
-      </div>
-      <div class="gallery-card-body">
-        <div class="gallery-card-badges">
-          <span class="film-badge fb-blue">📸 Team</span>
-        </div>
-        <h3 class="gallery-card-title">NSS Core Portrait</h3>
-        <div class="gallery-card-sub">Official Volunteers Group</div>
-      </div>
-    </div>
-
-    <!-- PHOTO: NSS TEACHING ARYA -->
-    <div class="gallery-card reveal" data-category="photo" onclick="openLightbox('media/nss_teaching_arya.jpg', 'NSS School Outreach - Teaching Students')">
-      <div class="gallery-card-media">
-        <img src="media/nss_teaching_arya.jpg" alt="School Outreach" loading="lazy">
-        <div class="photo-zoom-hint" title="Click to enlarge">🔍</div>
-      </div>
-      <div class="gallery-card-body">
-        <div class="gallery-card-badges">
-          <span class="film-badge fb-purple">📸 NSS</span>
-        </div>
-        <h3 class="gallery-card-title">School Outreach</h3>
-        <div class="gallery-card-sub">Teaching Students - NSS Drive</div>
-      </div>
-    </div>
-
-    <!-- PHOTO: CAMPUS CELEBRATION -->
-    <div class="gallery-card reveal" data-category="photo" onclick="openLightbox('media/festive_moments.jpg', 'Campus Celebration - Team Gathering')">
-      <div class="gallery-card-media">
-        <img src="media/festive_moments.jpg" alt="Campus Celebration" loading="lazy">
-        <div class="photo-zoom-hint" title="Click to enlarge">🔍</div>
-      </div>
-      <div class="gallery-card-body">
-        <div class="gallery-card-badges">
-          <span class="film-badge fb-green">📸 Campus</span>
-        </div>
-        <h3 class="gallery-card-title">Campus Celebration</h3>
-        <div class="gallery-card-sub">Team Ethnic Gathering</div>
-      </div>
-    </div>
-
-    <!-- 10. PHOTO: LEADERSHIP TEAM -->
-    <div class="gallery-card reveal" data-category="photo" onclick="openLightbox('media/leadership_team.jpg', 'E-Cell Leadership &amp; Organizing Team')">
-      <div class="gallery-card-media">
-        <img src="media/leadership_team.jpg" alt="E-Cell Leadership Team" loading="lazy">
-        <div class="photo-zoom-hint" title="Click to enlarge">🔍</div>
-      </div>
-      <div class="gallery-card-body">
-        <div class="gallery-card-badges">
-          <span class="film-badge fb-blue">📸 Leadership</span>
-        </div>
-        <h3 class="gallery-card-title">Leadership Team</h3>
-        <div class="gallery-card-sub">Organizing Committee</div>
       </div>
     </div>
 
@@ -2189,6 +2077,217 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 5r
             Watch
           </a>
         </div>
+      </div>
+    </div>
+
+    <!-- MOVIE: NSS AWARENESS SKIT -->
+    <div class="gallery-card reveal" data-category="movie">
+      <div class="gallery-card-media">
+        <a href="https://drive.google.com/file/d/16btZeFdtC0X7gaU-JpljeZAtkvdqLKF4/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Watch NSS Awareness Skit" style="display:block;width:100%;height:100%;position:relative;">
+          <div class="poster-backdrop" style="background-image:url('media/nss_skit_cover.jpg');"></div>
+          <video class="preview-video poster-contain" src="media/preview_nss_skit.mp4" poster="media/nss_skit_cover.jpg" muted playsinline preload="metadata"></video>
+          <div class="preview-overlay">
+            <span class="film-play-circle">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </span>
+          </div>
+        </a>
+      </div>
+      <div class="gallery-card-body">
+        <div class="gallery-card-badges">
+          <span class="film-badge fb-purple">🎬 NSS</span>
+        </div>
+        <div class="gallery-card-footer">
+          <div class="gallery-card-info">
+            <h3 class="gallery-card-title">NSS Awareness Skit</h3>
+            <div class="gallery-card-sub">Classroom Drive · Drive</div>
+          </div>
+          <a href="https://drive.google.com/file/d/16btZeFdtC0X7gaU-JpljeZAtkvdqLKF4/view?usp=drive_link" target="_blank" rel="noopener" class="watch-film-btn">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            Watch
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOVIE: KIIT ANIMAL CARE -->
+    <div class="gallery-card reveal" data-category="movie">
+      <div class="gallery-card-media">
+        <a href="https://drive.google.com/file/d/1qNPk59UGq9xkqab9s6kI-kFLPDae5Bll/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Watch KIIT Animal Care" style="display:block;width:100%;height:100%;position:relative;">
+          <div class="poster-backdrop" style="background-image:url('media/kiit_animal_cover.jpg');"></div>
+          <video class="preview-video poster-contain" src="media/preview_kiit_animal.mp4" poster="media/kiit_animal_cover.jpg" muted playsinline preload="metadata"></video>
+          <div class="preview-overlay">
+            <span class="film-play-circle">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </span>
+          </div>
+        </a>
+      </div>
+      <div class="gallery-card-body">
+        <div class="gallery-card-badges">
+          <span class="film-badge fb-green">🎬 KAEWS</span>
+        </div>
+        <div class="gallery-card-footer">
+          <div class="gallery-card-info">
+            <h3 class="gallery-card-title">KIIT Animal Care</h3>
+            <div class="gallery-card-sub">Animal Welfare · Drive</div>
+          </div>
+          <a href="https://drive.google.com/file/d/1qNPk59UGq9xkqab9s6kI-kFLPDae5Bll/view?usp=drive_link" target="_blank" rel="noopener" class="watch-film-btn">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            Watch
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOVIE: MEAL PREP DRIVE -->
+    <div class="gallery-card reveal" data-category="movie">
+      <div class="gallery-card-media">
+        <a href="https://drive.google.com/file/d/1ttg5bQ1612Ljwl8vRL4fmHEP_Sige0Yb/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Watch Meal Prep Drive" style="display:block;width:100%;height:100%;position:relative;">
+          <div class="poster-backdrop" style="background-image:url('media/meal_prep_cover.jpg');"></div>
+          <video class="preview-video poster-contain" src="media/preview_meal_prep.mp4" poster="media/meal_prep_cover.jpg" muted playsinline preload="metadata"></video>
+          <div class="preview-overlay">
+            <span class="film-play-circle">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </span>
+          </div>
+        </a>
+      </div>
+      <div class="gallery-card-body">
+        <div class="gallery-card-badges">
+          <span class="film-badge fb-blue">🎬 KAEWS</span>
+        </div>
+        <div class="gallery-card-footer">
+          <div class="gallery-card-info">
+            <h3 class="gallery-card-title">Meal Prep Drive</h3>
+            <div class="gallery-card-sub">Food Drive Prep · Drive</div>
+          </div>
+          <a href="https://drive.google.com/file/d/1ttg5bQ1612Ljwl8vRL4fmHEP_Sige0Yb/view?usp=drive_link" target="_blank" rel="noopener" class="watch-film-btn">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            Watch
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. PHOTO: COMMUNITY DRIVE (Updated Plantation Drive) -->
+    <div class="gallery-card reveal reveal-delay-1" data-category="photo" onclick="openLightbox('media/nss_plantation.jpg', 'Community Drive - NSS Tree Plantation')">
+      <div class="gallery-card-media">
+        <div class="poster-backdrop" style="background-image:url('media/nss_plantation.jpg');"></div>
+        <img src="media/nss_plantation.jpg" alt="NSS Plantation Community Drive" class="poster-contain" loading="lazy">
+        <div class="photo-zoom-hint" title="Click to enlarge" style="z-index:2;">🔍</div>
+      </div>
+      <div class="gallery-card-body">
+        <div class="gallery-card-badges">
+          <span class="film-badge fb-green">📸 NSS Drive</span>
+        </div>
+        <h3 class="gallery-card-title">Community Drive</h3>
+        <div class="gallery-card-sub">NSS Plantation Initiative</div>
+      </div>
+    </div>
+
+    <!-- PHOTO: NSS ORIENTATION -->
+    <div class="gallery-card reveal" data-category="photo" onclick="openLightbox('media/nss_orientation.jpg', 'NSS SCE Recruitment 2K25 Orientation')">
+      <div class="gallery-card-media">
+        <img src="media/nss_orientation.jpg" alt="NSS Orientation" loading="lazy">
+        <div class="photo-zoom-hint" title="Click to enlarge">🔍</div>
+      </div>
+      <div class="gallery-card-body">
+        <div class="gallery-card-badges">
+          <span class="film-badge fb-purple">📸 NSS</span>
+        </div>
+        <h3 class="gallery-card-title">NSS Orientation</h3>
+        <div class="gallery-card-sub">Recruitment 2K25 Auditorium</div>
+      </div>
+    </div>
+
+    <!-- 9. PHOTO: E-SUMMIT 2025 -->
+    <div class="gallery-card reveal reveal-delay-2" data-category="photo" onclick="openLightbox('media/esummit_2025.jpg', 'E-Summit 2025 - KIIT E-Cell')">
+      <div class="gallery-card-media">
+        <img src="media/esummit_2025.jpg" alt="E-Summit 2025 KIIT E-Cell" loading="lazy">
+        <div class="photo-zoom-hint" title="Click to enlarge">🔍</div>
+      </div>
+      <div class="gallery-card-body">
+        <div class="gallery-card-badges">
+          <span class="film-badge fb-purple">📸 E-Cell</span>
+        </div>
+        <h3 class="gallery-card-title">E-Summit 2025</h3>
+        <div class="gallery-card-sub">Emerald Empire Stage</div>
+      </div>
+    </div>
+
+    <!-- 12. PHOTO: NIDAAN -->
+    <div class="gallery-card reveal reveal-delay-2" data-category="photo" onclick="openLightbox('media/nidaan_stage.jpg', 'NIDAAN - Stage Production &amp; Team')">
+      <div class="gallery-card-media">
+        <img src="media/nidaan_stage.jpg" alt="NIDAAN Stage Production" loading="lazy">
+        <div class="photo-zoom-hint" title="Click to enlarge">🔍</div>
+      </div>
+      <div class="gallery-card-body">
+        <div class="gallery-card-badges">
+          <span class="film-badge fb-purple">📸 Stage</span>
+        </div>
+        <h3 class="gallery-card-title">NIDAAN</h3>
+        <div class="gallery-card-sub">Production &amp; Cast On Stage</div>
+      </div>
+    </div>
+
+    <!-- 7. PHOTO: NSS CORE PORTRAIT -->
+    <div class="gallery-card reveal" data-category="photo" onclick="openLightbox('media/nss_core_portrait.jpg', 'NSS SCE Volunteers Team Portrait')">
+      <div class="gallery-card-media">
+        <img src="media/nss_core_portrait.jpg" alt="NSS Core Team Portrait" loading="lazy">
+        <div class="photo-zoom-hint" title="Click to enlarge">🔍</div>
+      </div>
+      <div class="gallery-card-body">
+        <div class="gallery-card-badges">
+          <span class="film-badge fb-blue">📸 Team</span>
+        </div>
+        <h3 class="gallery-card-title">NSS Core Portrait</h3>
+        <div class="gallery-card-sub">Official Volunteers Group</div>
+      </div>
+    </div>
+
+    <!-- PHOTO: NSS TEACHING ARYA -->
+    <div class="gallery-card reveal" data-category="photo" onclick="openLightbox('media/nss_teaching_arya.jpg', 'NSS School Outreach - Teaching Students')">
+      <div class="gallery-card-media">
+        <img src="media/nss_teaching_arya.jpg" alt="School Outreach" loading="lazy">
+        <div class="photo-zoom-hint" title="Click to enlarge">🔍</div>
+      </div>
+      <div class="gallery-card-body">
+        <div class="gallery-card-badges">
+          <span class="film-badge fb-purple">📸 NSS</span>
+        </div>
+        <h3 class="gallery-card-title">School Outreach</h3>
+        <div class="gallery-card-sub">Teaching Students - NSS Drive</div>
+      </div>
+    </div>
+
+    <!-- PHOTO: CAMPUS CELEBRATION -->
+    <div class="gallery-card reveal" data-category="photo" onclick="openLightbox('media/festive_moments.jpg', 'Campus Celebration - Team Gathering')">
+      <div class="gallery-card-media">
+        <img src="media/festive_moments.jpg" alt="Campus Celebration" loading="lazy">
+        <div class="photo-zoom-hint" title="Click to enlarge">🔍</div>
+      </div>
+      <div class="gallery-card-body">
+        <div class="gallery-card-badges">
+          <span class="film-badge fb-green">📸 Campus</span>
+        </div>
+        <h3 class="gallery-card-title">Campus Celebration</h3>
+        <div class="gallery-card-sub">Team Ethnic Gathering</div>
+      </div>
+    </div>
+
+    <!-- 10. PHOTO: LEADERSHIP TEAM -->
+    <div class="gallery-card reveal" data-category="photo" onclick="openLightbox('media/leadership_team.jpg', 'E-Cell Leadership &amp; Organizing Team')">
+      <div class="gallery-card-media">
+        <img src="media/leadership_team.jpg" alt="E-Cell Leadership Team" loading="lazy">
+        <div class="photo-zoom-hint" title="Click to enlarge">🔍</div>
+      </div>
+      <div class="gallery-card-body">
+        <div class="gallery-card-badges">
+          <span class="film-badge fb-blue">📸 Leadership</span>
+        </div>
+        <h3 class="gallery-card-title">Leadership Team</h3>
+        <div class="gallery-card-sub">Organizing Committee</div>
       </div>
     </div>
 
@@ -2995,7 +3094,7 @@ function renderGalleryState() {
     let shownPhotos = 0;
     cards.forEach(card => {
       const cat = card.dataset.category;
-      const withinCap = galleryExpanded || (cat === 'movie' && shownMovies < 6) || (cat === 'photo' && shownPhotos < 6);
+      const withinCap = galleryExpanded || (cat === 'movie' && shownMovies < 8) || (cat === 'photo' && shownPhotos < 8);
       if (withinCap) {
         if (cat === 'movie') shownMovies++;
         else shownPhotos++;
@@ -3011,7 +3110,7 @@ function renderGalleryState() {
   } else {
     // Category tab: show all movies, or first 8 photos (with Show More for the rest)
     let shown = 0;
-    const cap = currentGalleryFilter === 'photo' ? 12 : Infinity;
+    const cap = currentGalleryFilter === 'photo' ? 16 : Infinity;
     cards.forEach(card => {
       if (card.dataset.category !== currentGalleryFilter) {
         card.classList.add('is-hidden');
