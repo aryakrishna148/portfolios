@@ -3092,7 +3092,7 @@ function renderGalleryState() {
     let shownPhotos = 0;
     cards.forEach(card => {
       const cat = card.dataset.category;
-      const withinCap = galleryExpanded || (cat === 'movie' && shownMovies < 8) || (cat === 'photo' && shownPhotos < 8);
+      const withinCap = galleryExpanded || (cat === 'movie' && shownMovies < 4) || (cat === 'photo' && shownPhotos < 4);
       if (withinCap) {
         if (cat === 'movie') shownMovies++;
         else shownPhotos++;
