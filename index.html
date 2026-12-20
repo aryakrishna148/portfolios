@@ -994,6 +994,42 @@ section{position:relative;z-index:1;}
 .gallery-card:hover .preview-overlay {
   background: rgba(8, 8, 15, 0.32);
 }
+.gallery-card.is-hidden {
+  display: none !important;
+}
+.gallery-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+.gallery-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--surface);
+  border: 1px solid rgba(124, 106, 247, 0.35);
+  color: var(--accent2);
+  padding: 0.62rem 1.55rem;
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+.gallery-more-btn:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 6px 20px rgba(124, 106, 247, 0.35);
+  transform: translateY(-2px);
+}
+.gallery-more-btn svg {
+  transition: transform 0.25s ease;
+}
+.gallery-more-btn.expanded svg {
+  transform: rotate(180deg);
+}
 .preview-overlay .film-play-circle {
   width: 40px;
   height: 40px;
@@ -1717,7 +1753,7 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 5r
   </div>
 
   <!-- Compact Unified Gallery Grid -->
-  <div class="unified-gallery-grid">
+  <div class="unified-gallery-grid" id="gallery-grid">
 
     <!-- 1. MOVIE: A NOTE (Featured Front + 6s Preview) -->
     <div class="gallery-card reveal" data-category="movie">
@@ -1776,71 +1812,6 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 5r
           <a href="https://drive.google.com/file/d/1leovjgJhedrttTAYPZnnx_-UbJ4ElTpT/view?usp=drive_link" target="_blank" rel="noopener" class="watch-film-btn">
             <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
             Watch Film
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- 3. MOVIE: ECOVERSE -->
-    <div class="gallery-card reveal reveal-delay-2" data-category="movie">
-      <div class="gallery-card-media">
-        <video controls playsinline preload="metadata">
-          <source src="media/ecoverse_intro.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-      </div>
-      <div class="gallery-card-body">
-        <div class="gallery-card-badges">
-          <span class="film-badge fb-green">🎬 Docu-Series</span>
-        </div>
-        <h3 class="gallery-card-title">Ecoverse Wildlife</h3>
-        <div class="gallery-card-sub">Cinematography &amp; Sound</div>
-      </div>
-    </div>
-
-    <!-- 4. MOVIE: FIRST AID WORKSHOP (Direct Video) -->
-    <div class="gallery-card reveal" data-category="movie">
-      <div class="gallery-card-media">
-        <video controls playsinline preload="metadata">
-          <source src="media/first_aid_workshop.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-      </div>
-      <div class="gallery-card-body">
-        <div class="gallery-card-badges">
-          <span class="film-badge fb-blue">🎬 Workshop</span>
-        </div>
-        <h3 class="gallery-card-title">First Aid Workshop</h3>
-        <div class="gallery-card-sub">Event Coverage &amp; Editing</div>
-      </div>
-    </div>
-
-    <!-- 5. MOVIE: FOOD DRIVE (Google Drive + 6s Preview) -->
-    <div class="gallery-card reveal reveal-delay-1" data-category="movie">
-      <div class="gallery-card-media">
-        <a href="https://drive.google.com/file/d/1hpGA5GDuK9yNS1g6nrltI9xgRhf6-Pcl/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Watch Food Drive reel" style="display:block;width:100%;height:100%;position:relative;">
-          <div class="poster-backdrop" style="background-image:url('media/food_drive_cover.jpg');"></div>
-          <video class="preview-video poster-contain" src="media/preview_food_drive.mp4" poster="media/food_drive_cover.jpg" autoplay loop muted playsinline preload="metadata"></video>
-          <span class="preview-badge"><span class="preview-dot"></span>6s Preview</span>
-          <div class="preview-overlay">
-            <span class="film-play-circle">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-            </span>
-          </div>
-        </a>
-      </div>
-      <div class="gallery-card-body">
-        <div class="gallery-card-badges">
-          <span class="film-badge fb-green">🎬 KAEWS</span>
-        </div>
-        <div class="gallery-card-footer">
-          <div class="gallery-card-info">
-            <h3 class="gallery-card-title">Food Drive</h3>
-            <div class="gallery-card-sub">Animal Welfare · Watch on Drive</div>
-          </div>
-          <a href="https://drive.google.com/file/d/1hpGA5GDuK9yNS1g6nrltI9xgRhf6-Pcl/view?usp=drive_link" target="_blank" rel="noopener" class="watch-film-btn">
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-            Watch
           </a>
         </div>
       </div>
@@ -1924,19 +1895,33 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 5r
       </div>
     </div>
 
-    <!-- 6. PHOTO: NSS SCE TEAM BANNER -->
-    <div class="gallery-card reveal reveal-delay-2" data-category="photo" onclick="openLightbox('media/nss_banner_group.jpg', 'National Service Scheme - School of Computer Engineering')">
+    <!-- 9. PHOTO: E-SUMMIT 2025 -->
+    <div class="gallery-card reveal reveal-delay-2" data-category="photo" onclick="openLightbox('media/esummit_2025.jpg', 'E-Summit 2025 - KIIT E-Cell')">
       <div class="gallery-card-media">
-        <div class="poster-backdrop" style="background-image:url('media/nss_banner_group.jpg');"></div>
-        <img src="media/nss_banner_group.jpg" alt="NSS SCE KIIT Banner Group Photo" class="poster-contain" loading="lazy">
-        <div class="photo-zoom-hint" title="Click to enlarge" style="z-index:2;">🔍</div>
+        <img src="media/esummit_2025.jpg" alt="E-Summit 2025 KIIT E-Cell" loading="lazy">
+        <div class="photo-zoom-hint" title="Click to enlarge">🔍</div>
       </div>
       <div class="gallery-card-body">
         <div class="gallery-card-badges">
-          <span class="film-badge fb-green">📸 NSS</span>
+          <span class="film-badge fb-purple">📸 E-Cell</span>
         </div>
-        <h3 class="gallery-card-title">NSS SCE Team</h3>
-        <div class="gallery-card-sub">School of Computer Engineering</div>
+        <h3 class="gallery-card-title">E-Summit 2025</h3>
+        <div class="gallery-card-sub">Emerald Empire Stage</div>
+      </div>
+    </div>
+
+    <!-- 12. PHOTO: NIDAAN -->
+    <div class="gallery-card reveal reveal-delay-2" data-category="photo" onclick="openLightbox('media/nidaan_stage.jpg', 'NIDAAN - Stage Production &amp; Team')">
+      <div class="gallery-card-media">
+        <img src="media/nidaan_stage.jpg" alt="NIDAAN Stage Production" loading="lazy">
+        <div class="photo-zoom-hint" title="Click to enlarge">🔍</div>
+      </div>
+      <div class="gallery-card-body">
+        <div class="gallery-card-badges">
+          <span class="film-badge fb-purple">📸 Stage</span>
+        </div>
+        <h3 class="gallery-card-title">NIDAAN</h3>
+        <div class="gallery-card-sub">Production &amp; Cast On Stage</div>
       </div>
     </div>
 
@@ -1955,6 +1940,87 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 5r
       </div>
     </div>
 
+    <!-- 5. MOVIE: FOOD DRIVE (Google Drive + 6s Preview) -->
+    <div class="gallery-card reveal reveal-delay-1" data-category="movie">
+      <div class="gallery-card-media">
+        <a href="https://drive.google.com/file/d/1hpGA5GDuK9yNS1g6nrltI9xgRhf6-Pcl/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Watch Food Drive reel" style="display:block;width:100%;height:100%;position:relative;">
+          <div class="poster-backdrop" style="background-image:url('media/food_drive_cover.jpg');"></div>
+          <video class="preview-video poster-contain" src="media/preview_food_drive.mp4" poster="media/food_drive_cover.jpg" autoplay loop muted playsinline preload="metadata"></video>
+          <span class="preview-badge"><span class="preview-dot"></span>6s Preview</span>
+          <div class="preview-overlay">
+            <span class="film-play-circle">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </span>
+          </div>
+        </a>
+      </div>
+      <div class="gallery-card-body">
+        <div class="gallery-card-badges">
+          <span class="film-badge fb-green">🎬 KAEWS</span>
+        </div>
+        <div class="gallery-card-footer">
+          <div class="gallery-card-info">
+            <h3 class="gallery-card-title">Food Drive</h3>
+            <div class="gallery-card-sub">Animal Welfare · Watch on Drive</div>
+          </div>
+          <a href="https://drive.google.com/file/d/1hpGA5GDuK9yNS1g6nrltI9xgRhf6-Pcl/view?usp=drive_link" target="_blank" rel="noopener" class="watch-film-btn">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            Watch
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. MOVIE: ECOVERSE -->
+    <div class="gallery-card reveal reveal-delay-2" data-category="movie">
+      <div class="gallery-card-media">
+        <video controls playsinline preload="metadata">
+          <source src="media/ecoverse_intro.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+      <div class="gallery-card-body">
+        <div class="gallery-card-badges">
+          <span class="film-badge fb-green">🎬 Docu-Series</span>
+        </div>
+        <h3 class="gallery-card-title">Ecoverse Wildlife</h3>
+        <div class="gallery-card-sub">Cinematography &amp; Sound</div>
+      </div>
+    </div>
+
+    <!-- 4. MOVIE: FIRST AID WORKSHOP (Direct Video) -->
+    <div class="gallery-card reveal" data-category="movie">
+      <div class="gallery-card-media">
+        <video controls playsinline preload="metadata">
+          <source src="media/first_aid_workshop.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+      <div class="gallery-card-body">
+        <div class="gallery-card-badges">
+          <span class="film-badge fb-blue">🎬 Workshop</span>
+        </div>
+        <h3 class="gallery-card-title">First Aid Workshop</h3>
+        <div class="gallery-card-sub">Event Coverage &amp; Editing</div>
+      </div>
+    </div>
+
+    <!-- 6. PHOTO: NSS SCE TEAM BANNER -->
+    <div class="gallery-card reveal reveal-delay-2" data-category="photo" onclick="openLightbox('media/nss_banner_group.jpg', 'National Service Scheme - School of Computer Engineering')">
+      <div class="gallery-card-media">
+        <div class="poster-backdrop" style="background-image:url('media/nss_banner_group.jpg');"></div>
+        <img src="media/nss_banner_group.jpg" alt="NSS SCE KIIT Banner Group Photo" class="poster-contain" loading="lazy">
+        <div class="photo-zoom-hint" title="Click to enlarge" style="z-index:2;">🔍</div>
+      </div>
+      <div class="gallery-card-body">
+        <div class="gallery-card-badges">
+          <span class="film-badge fb-green">📸 NSS</span>
+        </div>
+        <h3 class="gallery-card-title">NSS SCE Team</h3>
+        <div class="gallery-card-sub">School of Computer Engineering</div>
+      </div>
+    </div>
+
     <!-- 8. PHOTO: E-CELL TEAM -->
     <div class="gallery-card reveal reveal-delay-1" data-category="photo" onclick="openLightbox('media/event_crew.jpg', 'E-Cell Team - KIIT')">
       <div class="gallery-card-media">
@@ -1967,21 +2033,6 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 5r
         </div>
         <h3 class="gallery-card-title">E-Cell Team</h3>
         <div class="gallery-card-sub">KIIT Entrepreneurship Cell</div>
-      </div>
-    </div>
-
-    <!-- 9. PHOTO: E-SUMMIT 2025 -->
-    <div class="gallery-card reveal reveal-delay-2" data-category="photo" onclick="openLightbox('media/esummit_2025.jpg', 'E-Summit 2025 - KIIT E-Cell')">
-      <div class="gallery-card-media">
-        <img src="media/esummit_2025.jpg" alt="E-Summit 2025 KIIT E-Cell" loading="lazy">
-        <div class="photo-zoom-hint" title="Click to enlarge">🔍</div>
-      </div>
-      <div class="gallery-card-body">
-        <div class="gallery-card-badges">
-          <span class="film-badge fb-purple">📸 E-Cell</span>
-        </div>
-        <h3 class="gallery-card-title">E-Summit 2025</h3>
-        <div class="gallery-card-sub">Emerald Empire Stage</div>
       </div>
     </div>
 
@@ -2013,21 +2064,6 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 5r
         </div>
         <h3 class="gallery-card-title">PARIतंत्र</h3>
         <div class="gallery-card-sub">Event Crew &amp; Organizers</div>
-      </div>
-    </div>
-
-    <!-- 12. PHOTO: NIDAAN -->
-    <div class="gallery-card reveal reveal-delay-2" data-category="photo" onclick="openLightbox('media/nidaan_stage.jpg', 'NIDAAN - Stage Production &amp; Team')">
-      <div class="gallery-card-media">
-        <img src="media/nidaan_stage.jpg" alt="NIDAAN Stage Production" loading="lazy">
-        <div class="photo-zoom-hint" title="Click to enlarge">🔍</div>
-      </div>
-      <div class="gallery-card-body">
-        <div class="gallery-card-badges">
-          <span class="film-badge fb-purple">📸 Stage</span>
-        </div>
-        <h3 class="gallery-card-title">NIDAAN</h3>
-        <div class="gallery-card-sub">Production &amp; Cast On Stage</div>
       </div>
     </div>
 
@@ -2092,6 +2128,12 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 5r
         <div class="gallery-card-sub">Character Study &amp; Lighting</div>
       </div>
     </div>
+  </div>
+  <div class="gallery-more-wrap" id="gallery-more-wrap">
+    <button type="button" class="gallery-more-btn" id="gallery-more-btn" onclick="toggleGalleryMore()">
+      <span id="gallery-more-label">Show More</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
   </div>
 </section>
 
@@ -2564,19 +2606,93 @@ function handleSubmit(e){
   }, 1600);
 }
 
+let currentGalleryFilter = 'all';
+let galleryExpanded = false;
+
+function renderGalleryState() {
+  const cards = Array.from(document.querySelectorAll('#gallery-grid .gallery-card'));
+  const moreWrap = document.getElementById('gallery-more-wrap');
+  const moreBtn = document.getElementById('gallery-more-btn');
+  const moreLabel = document.getElementById('gallery-more-label');
+  if (!cards.length) return;
+
+  let hiddenCount = 0;
+
+  if (currentGalleryFilter === 'all') {
+    // Keep exact equal 4 videos + 4 photos when collapsed
+    let shownMovies = 0;
+    let shownPhotos = 0;
+    cards.forEach(card => {
+      const cat = card.dataset.category;
+      const withinCap = galleryExpanded || (cat === 'movie' && shownMovies < 4) || (cat === 'photo' && shownPhotos < 4);
+      if (withinCap) {
+        if (cat === 'movie') shownMovies++;
+        else shownPhotos++;
+        card.classList.remove('is-hidden');
+        card.style.display = '';
+      } else {
+        hiddenCount++;
+        card.classList.add('is-hidden');
+        const pv = card.querySelector('.preview-video');
+        if (pv) pv.pause();
+      }
+    });
+  } else {
+    // Category tab: show all movies, or first 8 photos (with Show More for the rest)
+    let shown = 0;
+    const cap = currentGalleryFilter === 'photo' ? 8 : Infinity;
+    cards.forEach(card => {
+      if (card.dataset.category !== currentGalleryFilter) {
+        card.classList.add('is-hidden');
+        const pv = card.querySelector('.preview-video');
+        if (pv) pv.pause();
+        return;
+      }
+      if (galleryExpanded || shown < cap) {
+        shown++;
+        card.classList.remove('is-hidden');
+        card.style.display = '';
+      } else {
+        hiddenCount++;
+        card.classList.add('is-hidden');
+      }
+    });
+  }
+
+  if (moreWrap && moreBtn && moreLabel) {
+    if (!galleryExpanded && hiddenCount === 0) {
+      moreWrap.style.display = 'none';
+    } else {
+      moreWrap.style.display = 'flex';
+      moreBtn.classList.toggle('expanded', galleryExpanded);
+      moreLabel.textContent = galleryExpanded ? 'Show Less' : `Show More (${hiddenCount} more)`;
+    }
+  }
+}
+
 function filterGallery(category, btn) {
   document.querySelectorAll('.film-filter-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  const cards = document.querySelectorAll('.gallery-card');
-  cards.forEach(card => {
-    if (category === 'all' || card.dataset.category === category) {
-      card.style.display = '';
-      card.style.animation = 'fadeUp 0.4s ease both';
-    } else {
-      card.style.display = 'none';
-    }
-  });
+  currentGalleryFilter = category;
+  galleryExpanded = false;
+  renderGalleryState();
+  document.querySelectorAll('#gallery-grid .gallery-card:not(.is-hidden)').forEach(c => c.classList.add('visible'));
 }
+
+function toggleGalleryMore() {
+  galleryExpanded = !galleryExpanded;
+  renderGalleryState();
+  if (galleryExpanded) {
+    document.querySelectorAll('#gallery-grid .gallery-card:not(.is-hidden)').forEach(c => {
+      c.classList.add('visible');
+      const v = c.querySelector('.preview-video');
+      if (v) v.play().catch(() => {});
+    });
+  }
+}
+
+// Initialize balanced 4 videos + 4 photos view on load
+renderGalleryState();
 
 function openLightbox(src, caption) {
   const modal = document.getElementById('lightbox-modal');
