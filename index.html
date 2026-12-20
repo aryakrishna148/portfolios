@@ -781,10 +781,7 @@ section{position:relative;z-index:1;}
   .unified-gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 768px) {
-  .unified-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 520px) {
-  .unified-gallery-grid { grid-template-columns: 1fr; }
+  .unified-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
 }
 .gallery-card {
   background: var(--surface);
@@ -1250,36 +1247,112 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 5r
   .hero-name .grad{font-size:clamp(1.85rem,4vw,3rem);}
 }
 @media(max-width:768px){
-  nav{padding:1rem 1.5rem;}
-  nav.scrolled{padding:0.8rem 1.5rem;}
+  /* Hide desktop custom cursor on touch devices */
+  .cursor,.cursor-ring{display:none!important;}
+  /* Tighter nav & mobile-friendly compact vertical spacing (desktop untouched) */
+  nav{padding:0.85rem 1.15rem;}
+  nav.scrolled{padding:0.7rem 1.15rem;}
   .nav-links{display:none;}
   .hamburger{display:flex;}
-  .hero{padding:6rem 1.5rem 3rem;}
+  .hero{padding:4.8rem 1.15rem 2rem;min-height:auto;}
   .hero-scroll{display:none;}
-  .hero-inner{gap:2.5rem;}
-  .hero-image-wrap{width:260px;margin-top:0;}
-  .hero-img-card{height:330px;}
-  .hero-name .name-part{font-size:clamp(2rem,7vw,2.8rem);}
-  .hero-name .grad{font-size:clamp(1.6rem,5.6vw,2.2rem);}
-  .about,.skills,.projects,.films,.experience,.education,.certifications,.contact{padding:4.5rem 1.5rem;}
-  footer{padding:2rem 1.5rem;}
-  .about-grid,.exp-grid,.edu-wrap,.contact-layout{grid-template-columns:1fr;gap:2rem;}
-  .form-row{grid-template-columns:1fr;}
-  .hero-stats{flex-wrap:wrap;gap:1.5rem 2rem;}
-  .footer-inner,.footer-bottom{flex-direction:column;align-items:flex-start;}
-  .footer-nav{flex-wrap:wrap;gap:1rem;}
+  .hero-inner{gap:1.35rem;align-items:center;text-align:center;}
+  .hero-left{display:flex;flex-direction:column;align-items:center;}
+  .hero-image-wrap{width:175px;margin-top:0;}
+  .hero-img-card{height:215px;border-radius:18px;}
+  .hero-name .name-part{font-size:clamp(1.85rem,7.2vw,2.4rem);}
+  .hero-name .grad{font-size:clamp(1.45rem,5.5vw,1.9rem);}
+  .hero-bio{font-size:0.86rem;line-height:1.5;margin-bottom:1.1rem;max-width:100%;}
+  .hero-btns{justify-content:center;gap:0.55rem;margin-bottom:1rem;}
+  .hero-btns a{padding:0.6rem 1.05rem;font-size:0.78rem;}
+  .hero-tech-strip{justify-content:center;gap:0.35rem;margin-bottom:1rem;}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0.7rem;width:100%;margin-top:0.5rem;padding-top:1rem;}
+  .hero-stat-num{font-size:1.45rem;}
+  .hero-stat-label{font-size:0.68rem;}
+
+  /* Compact section padding & headings */
+  .about,.skills,.projects,.films,.experience,.education,.certifications,.contact{padding:2.6rem 1.15rem;}
+  .section-label{font-size:0.68rem;margin-bottom:0.45rem;}
+  .section-title{font-size:clamp(1.55rem,6vw,1.95rem);margin-bottom:1.25rem!important;}
+  .films > p{font-size:0.82rem!important;margin-top:-0.75rem!important;margin-bottom:1rem!important;line-height:1.5!important;}
+  .films-filter-bar{margin:0.8rem 0 1.1rem;gap:0.4rem;}
+  .film-filter-btn{padding:0.32rem 0.78rem;font-size:0.72rem;}
+
+  /* About compact */
+  .about-grid,.edu-wrap,.contact-layout{grid-template-columns:1fr;gap:1.25rem;}
+  .about-text p{font-size:0.85rem;line-height:1.55;margin-bottom:0.75rem;}
+  .about-info-grid{grid-template-columns:repeat(2,1fr)!important;gap:0.6rem;margin-top:1rem;}
+  .info-card{padding:0.75rem 0.8rem;}
+  .info-card .ic-val{font-size:0.78rem;}
+  .profile-card{padding:1.25rem;}
+
+  /* Skills compact 2-column grid */
+  .skills-grid{grid-template-columns:repeat(2,1fr)!important;gap:0.65rem;margin-top:1.1rem;}
+  .skill-card{padding:0.9rem 0.8rem;border-radius:12px;}
+  .skill-icon{width:34px;height:34px;font-size:1rem;margin-bottom:0.55rem;}
+  .skill-card h3{font-size:0.84rem;margin-bottom:0.45rem;}
+  .skill-tags{gap:0.28rem;}
+  .skill-tag{font-size:0.64rem;padding:0.16rem 0.42rem;}
+
+  /* Projects & Experience as horizontal swipe rows (cuts vertical scroll massively!) */
+  .projects-grid,.exp-grid{
+    display:flex!important;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    gap:0.85rem;
+    margin-top:1.1rem;
+    padding-bottom:0.65rem;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;
+  }
+  .projects-grid .project-card,.exp-grid .exp-card{
+    flex:0 0 82%;
+    min-width:255px;
+    scroll-snap-align:start;
+    padding:1.2rem;
+    border-radius:14px;
+  }
+  .project-desc{font-size:0.8rem;line-height:1.45;margin-bottom:0.75rem;}
+  .project-icon{width:38px;height:38px;font-size:1.1rem;margin-bottom:0.75rem;}
+  .project-num{font-size:2.4rem;}
+  .exp-list li{font-size:0.79rem;line-height:1.45;margin-bottom:0.35rem;}
+
+  /* Memories compact 2-column grid */
+  .gallery-card{border-radius:10px;}
+  .gallery-card-body{padding:0.55rem 0.6rem 0.65rem;}
+  .gallery-card-badges{margin-bottom:0.22rem;gap:0.2rem;}
+  .film-badge{font-size:0.54rem;padding:0.1rem 0.34rem;}
+  .gallery-card-footer{flex-direction:column;align-items:flex-start;gap:0.35rem;}
+  .gallery-card-title{font-size:0.78rem;line-height:1.2;margin-bottom:0.08rem;}
+  .gallery-card-sub{font-size:0.64rem;}
+  .watch-film-btn{padding:0.22rem 0.55rem;font-size:0.62rem;}
+  .preview-overlay .film-play-circle{width:30px;height:30px;}
+  .preview-overlay .film-play-circle svg{width:11px;height:11px;}
+  .gallery-more-wrap{margin-top:1.15rem;}
+  .gallery-more-btn{padding:0.5rem 1.2rem;font-size:0.78rem;}
+
+  /* Certifications compact 2-column swipeable / grid */
+  .cert-grid{grid-template-columns:repeat(2,1fr)!important;gap:0.65rem;margin-top:1.1rem;}
+  .cert-card{padding:0.85rem 0.75rem;border-radius:12px;}
+  .cert-card h4,.cert-card h3{font-size:0.8rem;}
+
+  /* Contact & Footer compact */
+  .contact-form{padding:1.25rem;}
+  .form-row{grid-template-columns:1fr;gap:0.7rem;}
+  .contact-detail{padding:0.55rem 0;font-size:0.82rem;}
+  footer{padding:1.6rem 1.15rem;}
+  .footer-inner,.footer-bottom{flex-direction:column;align-items:flex-start;gap:0.75rem;}
+  .footer-nav{flex-wrap:wrap;gap:0.85rem;}
 }
 @media(max-width:480px){
-  .hero-image-wrap{width:230px;}
-  .hero-img-card{height:290px;}
-  .hero-name .name-part{font-size:clamp(1.75rem,7.5vw,2.3rem);}
-  .hero-name .grad{font-size:clamp(1.4rem,6vw,1.85rem);}
-  .hero-stats{gap:1.2rem 1.5rem;}
-  .hero-stat-num{font-size:1.75rem;}
-  .projects-grid{grid-template-columns:1fr;}
-  .skills-grid{grid-template-columns:1fr;}
-  .cert-grid{grid-template-columns:1fr;}
-  .about-info-grid{grid-template-columns:1fr;}
+  .hero-image-wrap{width:155px;}
+  .hero-img-card{height:190px;}
+  .hero-name .name-part{font-size:clamp(1.65rem,7.2vw,2.1rem);}
+  .hero-name .grad{font-size:clamp(1.3rem,5.4vw,1.65rem);}
+  .hero-stats{gap:0.5rem;}
+  .hero-stat-num{font-size:1.3rem;}
+  .projects-grid .project-card,.exp-grid .exp-card{flex:0 0 86%;}
 }
 </style>
 </head>
