@@ -1253,7 +1253,7 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 5r
 @media(max-width:768px){
   /* Hide desktop custom cursor on touch devices */
   .cursor,.cursor-ring{display:none!important;}
-  #page-progress{height:3px;transition:none;will-change:width;}
+  #page-progress{height:3px;transition:none;will-change:width;background:linear-gradient(90deg,var(--accent) 0%,var(--accent3) 100%);box-shadow:0 0 8px rgba(52,211,153,0.65);}
   .mobile-menu a.active{color:var(--accent2);}
   /* Tighter nav & mobile-friendly compact vertical spacing (desktop untouched) */
   nav{padding:0.85rem 1.15rem;}
@@ -3089,7 +3089,7 @@ window.addEventListener('orientationchange', ()=>setTimeout(updateScrollTracker,
 if(window.visualViewport){
   window.visualViewport.addEventListener('resize', scheduleScrollTracker, {passive:true});
 }
-window.addEventListener('load', updateScrollTracker);
+window.addEventListener('load', ()=>{updateScrollTracker();setTimeout(updateScrollTracker, 250);});
 updateScrollTracker();
 
 // ── MOBILE MENU
