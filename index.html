@@ -788,7 +788,7 @@ section{position:relative;z-index:1;}
   .unified-gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 768px) {
-  .unified-gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem; }
+  .unified-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
 }
 .gallery-card {
   background: var(--surface);
@@ -1370,20 +1370,20 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 5r
   .project-num{font-size:2.4rem;}
   .exp-list li{font-size:0.79rem;line-height:1.45;margin-bottom:0.35rem;}
 
-  /* Memories compact 3-column grid (3 videos + 3 photos initially) */
-  .gallery-card{border-radius:9px;}
-  .gallery-card-body{padding:0.42rem 0.42rem 0.48rem;}
-  .gallery-card-badges{margin-bottom:0.18rem;gap:0.15rem;}
-  .film-badge{font-size:0.46rem;padding:0.08rem 0.26rem;letter-spacing:0;}
-  .gallery-card-footer{flex-direction:column;align-items:flex-start;gap:0.25rem;}
-  .gallery-card-title{font-size:0.66rem;line-height:1.18;margin-bottom:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
-  .gallery-card-sub{display:none;}
-  .watch-film-btn{padding:0.16rem 0.42rem;font-size:0.54rem;}
-  .preview-overlay .film-play-circle{width:24px;height:24px;}
-  .preview-overlay .film-play-circle svg{width:9px;height:9px;}
-  .photo-zoom-hint{width:20px;height:20px;font-size:0.62rem;top:5px;right:5px;}
-  .gallery-more-wrap{margin-top:0.95rem;}
-  .gallery-more-btn{padding:0.46rem 1.15rem;font-size:0.74rem;}
+  /* Memories compact 2-column × 3-row grid (3 videos + 3 photos initially) */
+  .gallery-card{border-radius:10px;}
+  .gallery-card-body{padding:0.52rem 0.58rem 0.6rem;}
+  .gallery-card-badges{margin-bottom:0.2rem;gap:0.2rem;}
+  .film-badge{font-size:0.52rem;padding:0.1rem 0.34rem;}
+  .gallery-card-footer{flex-direction:column;align-items:flex-start;gap:0.3rem;}
+  .gallery-card-title{font-size:0.78rem;line-height:1.2;margin-bottom:0.06rem;}
+  .gallery-card-sub{display:block;font-size:0.64rem;line-height:1.25;}
+  .watch-film-btn{padding:0.22rem 0.54rem;font-size:0.62rem;}
+  .preview-overlay .film-play-circle{width:30px;height:30px;}
+  .preview-overlay .film-play-circle svg{width:11px;height:11px;}
+  .photo-zoom-hint{width:24px;height:24px;font-size:0.7rem;top:6px;right:6px;}
+  .gallery-more-wrap{margin-top:1rem;}
+  .gallery-more-btn{padding:0.5rem 1.25rem;font-size:0.76rem;}
 
   /* Certifications compact 2-column swipeable / grid */
   .cert-grid{grid-template-columns:repeat(2,1fr)!important;gap:0.65rem;margin-top:1.1rem;}
