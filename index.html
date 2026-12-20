@@ -58,10 +58,13 @@ nav.scrolled{padding:0.8rem 5rem;background:rgba(8,8,15,0.95);}
 .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
 .hamburger.open span:nth-child(2){opacity:0;}
 .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-.mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(8,8,15,0.98);backdrop-filter:blur(20px);z-index:199;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;}
+.mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(8,8,15,0.97);backdrop-filter:blur(22px);z-index:199;flex-direction:column;align-items:center;justify-content:center;gap:0.45rem;padding:4.6rem 1.5rem 2rem;overflow-y:auto;}
 .mobile-menu.open{display:flex;}
-.mobile-menu a{font-family:'Syne',sans-serif;font-size:2rem;font-weight:700;color:var(--text2);text-decoration:none;transition:color 0.2s;}
-.mobile-menu a:hover{color:var(--text);}
+.mobile-menu a{font-family:'Syne',sans-serif;font-size:1.18rem;font-weight:600;color:var(--text2);text-decoration:none;transition:color 0.2s,background 0.2s,border-color 0.2s,transform 0.15s;width:100%;max-width:260px;text-align:center;padding:0.52rem 1.25rem;border-radius:12px;border:1px solid transparent;}
+.mobile-menu a:hover,.mobile-menu a:active{color:var(--text);background:rgba(255,255,255,0.04);}
+.mobile-menu a.active{color:var(--accent2);background:rgba(124,106,247,0.12);border-color:rgba(124,106,247,0.32);}
+.mobile-menu a[href="#contact"]{background:var(--accent);color:#fff!important;border-color:rgba(167,139,250,0.4);margin-top:0.55rem;padding:0.62rem 1.5rem;font-size:1.05rem;box-shadow:0 8px 24px rgba(124,106,247,0.3);}
+.mobile-menu a[href="#contact"]:active{transform:scale(0.97);background:var(--accent2);}
 
 /* PROGRESS BAR */
 #page-progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent3));z-index:300;transition:width 0.1s linear;width:0%;}
@@ -1254,7 +1257,6 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 5r
   /* Hide desktop custom cursor on touch devices */
   .cursor,.cursor-ring{display:none!important;}
   #page-progress{height:3px;transition:none;will-change:width;background:linear-gradient(90deg,var(--accent) 0%,var(--accent3) 100%);box-shadow:0 0 8px rgba(52,211,153,0.65);}
-  .mobile-menu a.active{color:var(--accent2);}
   /* Tighter nav & mobile-friendly compact vertical spacing (desktop untouched) */
   nav{padding:0.85rem 1.15rem;}
   nav.scrolled{padding:0.7rem 1.15rem;}
