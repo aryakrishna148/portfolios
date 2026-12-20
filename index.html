@@ -1285,6 +1285,10 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 5r
   .hero-stat-num{font-size:1.55rem;}
   .hero-stat-label{font-size:0.7rem;}
 
+  /* Smooth mobile reveal & tactile tap animations (matching desktop feel) */
+  .reveal{transition:opacity 0.6s cubic-bezier(0.22,1,0.36,1),transform 0.6s cubic-bezier(0.22,1,0.36,1);}
+  .skill-card:active,.project-card:active,.exp-card:active,.cert-card:active,.gallery-card:active,.matrix-col:active{transform:scale(0.97);border-color:rgba(124,106,247,0.45);}
+
   /* Compact section padding & headings */
   .about,.skills,.projects,.films,.experience,.education,.certifications,.contact{padding:2.6rem 1.15rem;}
   .section-label{font-size:0.68rem;margin-bottom:0.45rem;}
@@ -3140,12 +3144,48 @@ function closeMobile(){
   document.body.style.overflow='';
 }
 
-// ── SCROLL REVEAL
+// ── SCROLL REVEAL (works reliably on desktop & mobile, including horizontal swipe rows)
+const isMobileViewport = () => window.innerWidth <= 768;
 const reveals=document.querySelectorAll('.reveal');
 const revealObserver=new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revealObserver.unobserve(e.target);}});
-},{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      revealObserver.unobserve(e.target);
+    }
+  });
+},{threshold:isMobileViewport()?0.02:0.08,rootMargin:isMobileViewport()?'0px 0px -10px 0px':'0px 0px -40px 0px'});
 reveals.forEach(el=>revealObserver.observe(el));
+
+// Reveal all cards inside horizontal swipe carousels together once the row scrolls into view
+const swipeRowObserver=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.reveal').forEach((card,idx)=>{
+        setTimeout(()=>card.classList.add('visible'), Math.min(idx*55, 280));
+        revealObserver.unobserve(card);
+      });
+      swipeRowObserver.unobserve(e.target);
+    }
+  });
+},{threshold:0.05});
+document.querySelectorAll('.skills-grid,.matrix-grid,.projects-grid,.exp-grid').forEach(row=>swipeRowObserver.observe(row));
+
+// Safety sweep for any reveal element already inside the viewport on load / fast scroll
+function sweepVisibleReveals(){
+  const vh=window.visualViewport ? window.visualViewport.height : window.innerHeight;
+  reveals.forEach(el=>{
+    if(el.classList.contains('visible'))return;
+    const rect=el.getBoundingClientRect();
+    if(rect.width===0 && rect.height===0)return;
+    if(rect.top < vh - 8 && rect.bottom > 0){
+      el.classList.add('visible');
+      revealObserver.unobserve(el);
+    }
+  });
+}
+window.addEventListener('load', ()=>setTimeout(sweepVisibleReveals, 120));
+window.addEventListener('scroll', sweepVisibleReveals, {passive:true});
 
 // ── COUNTER ANIMATION
 function animateCounter(el){
@@ -3171,7 +3211,7 @@ const counterObserver=new IntersectionObserver((entries)=>{
       counterObserver.unobserve(e.target);
     }
   });
-},{threshold:0.5});
+},{threshold:0.15});
 document.querySelectorAll('.hero-stats').forEach(el=>counterObserver.observe(el));
 
 // ── TYPEWRITER
