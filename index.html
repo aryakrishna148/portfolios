@@ -978,8 +978,25 @@ section{position:relative;z-index:1;}
   width: 5px;
   height: 5px;
   border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+.gallery-card.is-previewing {
+  border-color: rgba(124, 106, 247, 0.75);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42), 0 0 22px rgba(124, 106, 247, 0.26);
+}
+.gallery-card.is-previewing .preview-badge {
+  border-color: rgba(52, 211, 153, 0.55);
+  background: rgba(8, 8, 15, 0.85);
+}
+.gallery-card.is-previewing .preview-dot {
   background: #34d399;
-  box-shadow: 0 0 6px #34d399;
+  box-shadow: 0 0 7px #34d399;
+  animation: previewPulse 1.1s ease-in-out infinite;
+}
+@keyframes previewPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
 }
 .preview-overlay {
   position: absolute;
@@ -1759,7 +1776,7 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 5r
     <div class="gallery-card reveal" data-category="movie">
       <div class="gallery-card-media">
         <a href="https://drive.google.com/file/d/1Cyy3qpsrFaQrU3QNIRKS94ZTIxPJ3MD3/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Watch A Note short film" style="display:block;width:100%;height:100%;position:relative;">
-          <video class="preview-video" src="media/preview_a_note.mp4" poster="media/a_note_cover.jpg" autoplay loop muted playsinline preload="metadata"></video>
+          <video class="preview-video" src="media/preview_a_note.mp4" poster="media/a_note_cover.jpg" muted playsinline preload="metadata"></video>
           <span class="preview-badge"><span class="preview-dot"></span>6s Preview</span>
           <div class="preview-overlay">
             <span class="film-play-circle">
@@ -1790,7 +1807,7 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 5r
     <div class="gallery-card reveal reveal-delay-1" data-category="movie">
       <div class="gallery-card-media">
         <a href="https://drive.google.com/file/d/1leovjgJhedrttTAYPZnnx_-UbJ4ElTpT/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Watch VASU short film" style="display:block;width:100%;height:100%;position:relative;">
-          <video class="preview-video" src="media/preview_vasu.mp4" poster="media/vasu_poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
+          <video class="preview-video" src="media/preview_vasu.mp4" poster="media/vasu_poster.jpg" muted playsinline preload="metadata"></video>
           <span class="preview-badge"><span class="preview-dot"></span>6s Preview</span>
           <div class="preview-overlay">
             <span class="film-play-circle">
@@ -1822,7 +1839,7 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 5r
       <div class="gallery-card-media">
         <a href="https://drive.google.com/file/d/1Zk-pR5cFo0Ds3RYjxhVui8d0fB2Jfhc2/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Watch NSS Slum Visit reel" style="display:block;width:100%;height:100%;position:relative;">
           <div class="poster-backdrop" style="background-image:url('media/slum_visit_cover.jpg');"></div>
-          <video class="preview-video poster-contain" src="media/preview_slum_visit.mp4" poster="media/slum_visit_cover.jpg" autoplay loop muted playsinline preload="metadata"></video>
+          <video class="preview-video poster-contain" src="media/preview_slum_visit.mp4" poster="media/slum_visit_cover.jpg" muted playsinline preload="metadata"></video>
           <span class="preview-badge"><span class="preview-dot"></span>6s Preview</span>
           <div class="preview-overlay">
             <span class="film-play-circle">
@@ -1853,7 +1870,7 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 5r
       <div class="gallery-card-media">
         <a href="https://drive.google.com/file/d/1sxZx03xtGmTalMEUBKhZlTanCU51gMTQ/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Watch Eco Bricks reel" style="display:block;width:100%;height:100%;position:relative;">
           <div class="poster-backdrop" style="background-image:url('media/eco_bricks_cover.jpg');"></div>
-          <video class="preview-video poster-contain" src="media/preview_eco_bricks.mp4" poster="media/eco_bricks_cover.jpg" autoplay loop muted playsinline preload="metadata"></video>
+          <video class="preview-video poster-contain" src="media/preview_eco_bricks.mp4" poster="media/eco_bricks_cover.jpg" muted playsinline preload="metadata"></video>
           <span class="preview-badge"><span class="preview-dot"></span>6s Preview</span>
           <div class="preview-overlay">
             <span class="film-play-circle">
@@ -1945,7 +1962,7 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 5r
       <div class="gallery-card-media">
         <a href="https://drive.google.com/file/d/1hpGA5GDuK9yNS1g6nrltI9xgRhf6-Pcl/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Watch Food Drive reel" style="display:block;width:100%;height:100%;position:relative;">
           <div class="poster-backdrop" style="background-image:url('media/food_drive_cover.jpg');"></div>
-          <video class="preview-video poster-contain" src="media/preview_food_drive.mp4" poster="media/food_drive_cover.jpg" autoplay loop muted playsinline preload="metadata"></video>
+          <video class="preview-video poster-contain" src="media/preview_food_drive.mp4" poster="media/food_drive_cover.jpg" muted playsinline preload="metadata"></video>
           <span class="preview-badge"><span class="preview-dot"></span>6s Preview</span>
           <div class="preview-overlay">
             <span class="film-play-circle">
@@ -2677,18 +2694,16 @@ function filterGallery(category, btn) {
   galleryExpanded = false;
   renderGalleryState();
   document.querySelectorAll('#gallery-grid .gallery-card:not(.is-hidden)').forEach(c => c.classList.add('visible'));
+  if (typeof restartPreviewQueue === 'function') restartPreviewQueue();
 }
 
 function toggleGalleryMore() {
   galleryExpanded = !galleryExpanded;
   renderGalleryState();
   if (galleryExpanded) {
-    document.querySelectorAll('#gallery-grid .gallery-card:not(.is-hidden)').forEach(c => {
-      c.classList.add('visible');
-      const v = c.querySelector('.preview-video');
-      if (v) v.play().catch(() => {});
-    });
+    document.querySelectorAll('#gallery-grid .gallery-card:not(.is-hidden)').forEach(c => c.classList.add('visible'));
   }
+  if (typeof restartPreviewQueue === 'function') restartPreviewQueue();
 }
 
 // Initialize balanced 4 videos + 4 photos view on load
@@ -2714,18 +2729,101 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeLightbox();
 });
 
-// Auto-play 6s silent video previews only when visible
-const previewObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    const vid = entry.target;
-    if (entry.isIntersecting) {
-      vid.play().catch(() => {});
+// Play 6-second previews ONE BY ONE (hovering a card previews it immediately)
+let previewIndex = 0;
+let previewTimer = null;
+let filmsInView = false;
+let hoveringPreview = false;
+
+function getVisiblePreviews() {
+  return Array.from(document.querySelectorAll('#gallery-grid .gallery-card:not(.is-hidden) .preview-video'));
+}
+
+function stopAllPreviews(resetTime = true) {
+  clearTimeout(previewTimer);
+  previewTimer = null;
+  document.querySelectorAll('.preview-video').forEach(v => {
+    v.pause();
+    if (resetTime) {
+      try { v.currentTime = 0; } catch (e) {}
+    }
+    const card = v.closest('.gallery-card');
+    if (card) card.classList.remove('is-previewing');
+  });
+}
+
+function playPreviewAt(idx) {
+  const list = getVisiblePreviews();
+  stopAllPreviews(true);
+  if (!filmsInView || hoveringPreview || !list.length) return;
+
+  previewIndex = ((idx % list.length) + list.length) % list.length;
+  const vid = list[previewIndex];
+  const card = vid.closest('.gallery-card');
+  if (card) card.classList.add('is-previewing');
+
+  try { vid.currentTime = 0; } catch (e) {}
+  vid.loop = false;
+  vid.play().catch(() => {});
+
+  const advance = () => {
+    if (!filmsInView || hoveringPreview) return;
+    playPreviewAt(previewIndex + 1);
+  };
+
+  vid.onended = advance;
+  // Safety timer (~6.5s) in case a clip stalls or is longer
+  previewTimer = setTimeout(advance, 6500);
+}
+
+function restartPreviewQueue() {
+  previewIndex = 0;
+  if (filmsInView && !hoveringPreview) {
+    playPreviewAt(0);
+  } else {
+    stopAllPreviews(true);
+  }
+}
+
+// Allow hovering any card to immediately spotlight & preview that video
+document.querySelectorAll('.preview-video').forEach(vid => {
+  const card = vid.closest('.gallery-card');
+  if (!card) return;
+  card.addEventListener('mouseenter', () => {
+    hoveringPreview = true;
+    stopAllPreviews(true);
+    card.classList.add('is-previewing');
+    vid.loop = true;
+    vid.play().catch(() => {});
+  });
+  card.addEventListener('mouseleave', () => {
+    hoveringPreview = false;
+    vid.loop = false;
+    const list = getVisiblePreviews();
+    const pos = list.indexOf(vid);
+    if (filmsInView && list.length) {
+      playPreviewAt((pos >= 0 ? pos + 1 : previewIndex) % list.length);
     } else {
-      vid.pause();
+      stopAllPreviews(true);
     }
   });
-}, { threshold: 0.25 });
-document.querySelectorAll('.preview-video').forEach(v => previewObserver.observe(v));
+});
+
+// Start/stop the sequential queue only when the Films & Photos section is visible
+const filmsSection = document.getElementById('films');
+if (filmsSection) {
+  const filmsViewObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      filmsInView = entry.isIntersecting;
+      if (filmsInView) {
+        if (!hoveringPreview) playPreviewAt(previewIndex);
+      } else {
+        stopAllPreviews(false);
+      }
+    });
+  }, { threshold: 0.15 });
+  filmsViewObserver.observe(filmsSection);
+}
 
 </script>
 
