@@ -2723,7 +2723,7 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 5r
   </div>
   <div class="gallery-more-wrap" id="gallery-more-wrap">
     <button type="button" class="gallery-more-btn" id="gallery-more-btn" onclick="toggleGalleryMore()">
-      <span id="gallery-more-label">Show More</span>
+      <span id="gallery-more-label">Show More Memories</span>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
     </button>
   </div>
@@ -3296,7 +3296,7 @@ function renderGalleryState() {
     } else {
       moreWrap.style.display = 'flex';
       moreBtn.classList.toggle('expanded', galleryExpanded);
-      moreLabel.textContent = galleryExpanded ? 'Show Less' : `Show More (${hiddenCount} more)`;
+      moreLabel.textContent = galleryExpanded ? 'Show Less Memories' : 'Show More Memories';
     }
   }
 }
