@@ -734,6 +734,10 @@ section{position:relative;z-index:1;}
 .project-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent2);text-decoration:none;font-size:0.85rem;font-weight:500;margin-top:auto;transition:gap 0.2s,color 0.2s;}
 .project-link:hover{gap:10px;color:var(--accent3);}
 .project-link svg{width:14px;height:14px;}
+.project-links{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;margin-top:auto;}
+.project-links .project-link{margin-top:0;}
+.project-link.live{color:var(--accent3);}
+.project-link.live:hover{color:#6ee7b7;}
 
 
 /* ═══════════════════════════════════════════ FILMS & PHOTOS (COMPACT UNIFIED GALLERY) */
@@ -1698,10 +1702,16 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 5r
         <span class="tech-tag">Voice Interaction</span>
         <span class="tech-tag">Recommendation Engine</span>
       </div>
-      <a href="https://github.com/aryakrishna148/mood-based-project" target="_blank" rel="noopener" class="project-link">
-        View on GitHub
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </a>
+      <div class="project-links">
+        <a href="https://github.com/aryakrishna148/mood-based-project" target="_blank" rel="noopener" class="project-link">
+          View on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="https://aryakrishna148.github.io/mood-based-project/" target="_blank" rel="noopener" class="project-link live">
+          Live Demo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
     </div>
 
     <!-- PROJECT 3: SAP DATA O2C -->
@@ -1737,6 +1747,25 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 5r
         <span class="tech-tag">Real-time Inference</span>
       </div>
       <a href="https://github.com/aryakrishna148/Health-Failire-" target="_blank" rel="noopener" class="project-link">
+        View on GitHub
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <!-- PROJECT 5: CLOTHING STORE -->
+    <div class="project-card reveal reveal-delay-1">
+      <div class="project-num">05</div>
+      <div class="project-icon" style="background:rgba(244,114,182,0.1);">🛍️</div>
+      <h3>VelvetBloom Clothing Store</h3>
+      <p class="project-desc">A responsive 5-page fashion e-commerce web app built with vanilla HTML, CSS, and JavaScript. Includes product catalog, shopping bag with quantity and tax calculations, wishlist management, user profile, and localStorage persistence with zero frameworks.</p>
+      <div class="project-tech">
+        <span class="tech-tag">HTML5</span>
+        <span class="tech-tag">CSS3</span>
+        <span class="tech-tag">JavaScript</span>
+        <span class="tech-tag">localStorage</span>
+        <span class="tech-tag">Responsive UI</span>
+      </div>
+      <a href="https://github.com/aryakrishna148/clothingStore" target="_blank" rel="noopener" class="project-link">
         View on GitHub
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
